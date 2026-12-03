@@ -88,9 +88,6 @@ func main() {
 		forks[i] = make(chan int, 1)
 	}
 
-	// Send start signal so can start
-	footman <- 0
-
 	// start up each philosopher
 	for i := range NumberPhilosophers {
 		go philosopherDoWork(i, footman, &forks)
